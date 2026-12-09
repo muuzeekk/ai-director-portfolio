@@ -269,22 +269,6 @@ html[lang="zh-CN"] .seo-page__content p {
   margin-bottom: .5rem;
 }
 .loader .loader__tagline { font-size: clamp(18px, 1.4rem, 45px); }
-.cv-home-caption {
-  position: absolute;
-  inset-inline: 0;
-  bottom: calc(100% + .45em);
-  color: #353535;
-  font: 400 1.05rem/1.15 "Unseen Scene Serif", var(--contact-serif);
-  letter-spacing: .14em;
-  text-indent: .14em;
-  text-align: center;
-  white-space: nowrap;
-  pointer-events: none;
-}
-@media (max-width: 680px) {
-  .cv-home-caption { bottom: calc(100% - .45em); }
-  .js-view-projects-btn > a { position: relative; top: .9rem; }
-}
 @media (max-height: 480px) {
   .loader .loader__title { font-size: clamp(23px, 1.75rem, 38px); }
   .loader .loader__tagline { font-size: clamp(17px, 1.25rem, 29px); }
