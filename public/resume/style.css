@@ -34,7 +34,7 @@ img { display: block; max-width: 100%; }
 }
 .nav-inner { display: flex; align-items: center; min-height: 76px; gap: 30px; }
 .wordmark { margin-right: auto; font-weight: 750; font-size: 18px; line-height: 1; letter-spacing: .04em; text-decoration: none; }
-.wordmark span, .title-stop { color: var(--sage); }
+.wordmark span { color: var(--sage); }
 .reader-sections { display: flex; gap: 26px; }
 .reader-sections a, .reader-pdf, .reader-footer a {
   display: inline-flex; align-items: center; min-height: 44px;
@@ -44,14 +44,26 @@ img { display: block; max-width: 100%; }
 .reader-pdf { min-height: 38px; gap: 12px; padding-inline: 14px; border: 1px solid #acb6a3; border-radius: 4px; }
 .reader-pdf:hover { background: var(--card); }
 .resume-hero {
-  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  column-gap: clamp(40px, 7vw, 94px); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 30%);
+  grid-template-areas: "heading portrait" "contact portrait" "copy portrait";
+  column-gap: clamp(40px, 7vw, 94px); align-content: center;
   padding: clamp(42px, 5.6vw, 80px) 0 clamp(46px, 5vw, 70px);
+}
+.hero-heading { grid-area: heading; align-self: end; }
+.hero-copy { grid-area: copy; }
+.profile-portrait {
+  grid-area: portrait; align-self: center; justify-self: end;
+  width: 100%; max-width: 294px; aspect-ratio: 4 / 5; height: auto;
+  object-fit: cover; object-position: center 38%; background: var(--card); border-radius: 5px;
 }
 .hero-medium, .director-note figcaption { font-size: 12px; letter-spacing: .12em; color: #55664e; }
 .hero-medium span, .director-note figcaption span { margin: 0 .5em; color: #819174; }
-h1 { margin: 19px 0 20px; font-size: clamp(48px, 5.65vw, 78px); line-height: 1.12; font-weight: 750; letter-spacing: -.056em; }
-.title-stop { margin-left: .045em; }
+h1 { display: flex; align-items: baseline; flex-wrap: wrap; gap: .12em .28em; margin: 13px 0 0; font-size: clamp(52px, 6.5vw, 86px); line-height: 1.15; font-weight: 750; letter-spacing: -.056em; }
+.profile-role { color: var(--forest); font-size: clamp(21px, 2.45vw, 32px); font-weight: 500; letter-spacing: -.035em; white-space: nowrap; }
+.profile-contact { grid-area: contact; align-self: start; display: flex; flex-wrap: wrap; gap: 0 24px; margin: 14px 0 21px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-style: normal; }
+.profile-contact a { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; color: var(--forest); font-size: 15px; font-variant-numeric: tabular-nums; text-decoration: none; }
+.profile-contact a:hover { text-decoration: underline; }
+.profile-contact a span { color: var(--muted); font-size: 12px; }
 .standfirst { max-width: 32em; color: var(--muted); font-size: 16px; line-height: 1.92; text-wrap: pretty; }
 .standfirst + .standfirst { margin-top: 10px; }
 .standfirst strong { color: var(--forest); font-weight: 600; white-space: nowrap; }
@@ -63,12 +75,11 @@ h1 { margin: 19px 0 20px; font-size: clamp(48px, 5.65vw, 78px); line-height: 1.1
 .primary-link span { font-size: 18px; }
 .primary-link:hover { background: #3b5343; color: white; }
 .director-note {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-  min-height: clamp(268px, 26vw, 340px); padding: clamp(24px, 2.8vw, 38px);
-  border-radius: 12px; color: #40523f;
+  display: flex; flex-direction: column; gap: 12px; padding: clamp(16px, 2vw, 24px);
+  border-radius: 7px; color: #40523f;
   background: linear-gradient(130deg, #d8dfcd, #e9ece2 90%);
 }
-.director-note blockquote { font: 500 clamp(30px, 3.35vw, 46px)/1.35 var(--serif); letter-spacing: -.055em; }
+.director-note blockquote { font: 500 clamp(22px, 2.05vw, 28px)/1.4 var(--serif); letter-spacing: -.04em; }
 .note-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 295px; }
 .note-strip img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 .resume-stats {
@@ -120,16 +131,14 @@ h1 { margin: 19px 0 20px; font-size: clamp(48px, 5.65vw, 78px); line-height: 1.1
 .domestic-copy > p:not(.film-meta) { font-size: 13px; }
 .post-credits p { margin-top: 8px; }
 .practice-work { display: grid; grid-template-columns: minmax(140px, .8fr) 1.3fr; gap: 26px; align-items: center; border-top: 1px solid var(--line); padding-top: 24px; }
-.practice-art img { width: 100%; height: auto; border-radius: 4px; }
 .practice-copy h3 { margin: 4px 0; }
 .reader-footer { display: flex; justify-content: space-between; align-items: center; padding-block: 12px 24px; font-size: 12px; color: var(--muted); }
 .reader-footer a { gap: 8px; }
 @media (max-width: 760px) {
   .nav-inner { min-height: 66px; gap: 18px; }
   .reader-sections { gap: 15px; }
-  .resume-hero { gap: 25px; }
-  .director-note { min-height: 238px; padding: 21px; }
-  .director-note blockquote { font-size: clamp(25px, 4.3vw, 35px); }
+  .resume-hero { column-gap: 25px; }
+  .profile-contact { column-gap: 16px; }
   .resume-section { grid-template-columns: 1fr; gap: 22px; }
   .section-heading::before { margin-bottom: 9px; }
 }
@@ -139,11 +148,21 @@ h1 { margin: 19px 0 20px; font-size: clamp(48px, 5.65vw, 78px); line-height: 1.1
   .reader-pdf { min-height: 36px; font-size: 13px; }
   .reader-sections { order: 1; flex: 1 0 100%; gap: 24px; }
   .reader-sections a { min-height: 38px; }
-  .resume-hero { grid-template-columns: 1fr; padding: 36px 0 30px; gap: 27px; }
-  h1 { font-size: 50px; margin: 13px 0 16px; }
+  .resume-hero {
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 25vw, 128px);
+    grid-template-areas: "heading portrait" "contact contact" "copy copy";
+    padding: 27px 0 30px; gap: 0 14px;
+  }
+  .hero-heading { align-self: center; }
+  .hero-medium { font-size: 11px; letter-spacing: 0; }
+  .hero-medium span { margin: 0 .14em; }
+  h1 { gap: 2px 12px; margin-top: 7px; font-size: clamp(44px, 10vw, 54px); }
+  .profile-role { font-size: 20px; }
+  .profile-contact { margin: 12px 0 15px; }
+  .profile-contact a { min-height: 44px; font-size: 14px; }
   .standfirst { font-size: 15px; line-height: 1.8; }
   .primary-link { margin-top: 18px; }
-  .director-note { min-height: 0; gap: 11px; padding: 19px 23px 20px; }
+  .director-note { gap: 11px; padding: 19px 23px 20px; }
   .director-note blockquote { font-size: clamp(24px, 5.6vw, 30px); }
   .director-note blockquote br { display: none; }
   .note-strip { width: 72%; max-width: 240px; }

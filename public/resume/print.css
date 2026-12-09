@@ -7,7 +7,7 @@
     color: #526548;
   }
   @bottom-left {
-    content: "AI 导演";
+    content: "李振 · AI 导演";
     font: 8pt "Microsoft YaHei", sans-serif;
     color: #526548;
   }
@@ -41,33 +41,28 @@ main {
 .resume-hero {
   order: 0;
   display: grid;
-  grid-template-columns: 1.22fr 1fr;
-  gap: 10mm;
-  align-items: center;
-  padding: 2mm 0 6mm;
+  grid-template-columns: minmax(0, 1fr) 34mm;
+  grid-template-areas: "heading portrait" "contact portrait" "copy portrait";
+  column-gap: 9mm;
+  padding: 2mm 0 5mm;
 }
+.hero-heading { grid-area: heading; align-self: end; }
+.hero-copy { grid-area: copy; }
+.profile-portrait { grid-area: portrait; width: 34mm; height: 42.5mm; object-fit: cover; object-position: center 38%; align-self: center; border-radius: 1mm; }
+.profile-contact { grid-area: contact; display: flex; flex-wrap: wrap; column-gap: 5mm; align-items: baseline; margin: 1mm 0 2mm; font-size: 9pt; font-style: normal; }
+.profile-contact a { color: #273d31; text-decoration: none; }
+.profile-contact a span { color: #526548; font-size: 8pt; margin-right: 1.5mm; }
 .hero-medium, .director-note figcaption { color: #536748; margin: 0 0 3mm; font-size: 8.8pt; }
 .hero-medium span, .director-note figcaption span { padding: 0 1mm; }
-.resume-hero h1 { margin: 0 0 3mm; font-size: 31pt; letter-spacing: -.04em; line-height: 1.18; font-weight: 700; }
-.title-stop { color: #83966b; }
+.resume-hero h1 { display: flex; align-items: baseline; gap: 4mm; margin: 0; font-size: 31pt; letter-spacing: -.04em; line-height: 1.18; font-weight: 700; }
+.profile-role { color: #3e5346; font-size: 15pt; letter-spacing: 0; font-weight: 500; }
 .standfirst { margin: 0; font-size: 10pt; line-height: 1.7; }
-.hero-copy h1 + .standfirst { text-wrap: balance; word-break: auto-phrase; }
 .standfirst + .standfirst { margin-top: 2mm; }
 .standfirst strong { white-space: nowrap; color: #435c43; }
 .primary-link { display: none; }
-.director-note {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 1mm;
-  margin: 0;
-  padding: 5mm;
-  border-radius: 2mm;
-  background: #e6ecdf;
-}
-.director-note figcaption, .director-note blockquote { grid-column: 1 / -1; }
-.director-note blockquote { margin: 0 0 3mm; font: 500 15pt/1.45 "Noto Serif SC", SimSun, serif; }
-.note-strip { display: contents; }
-.note-strip img { width: 100%; height: 11mm; object-fit: cover; }
+.director-note { margin: 0; }
+.director-note figcaption, .director-note blockquote, .note-strip img:not(:last-child) { display: none; }
+.note-strip img { display: block; width: 28mm; height: 16mm; object-fit: cover; }
 .resume-stats {
   order: 1;
   display: grid;
@@ -152,7 +147,7 @@ a { color: #39533e; text-underline-offset: .5mm; }
   border-top: .2mm solid #d1d9c9;
   padding-top: 2.5mm;
 }
-.film-art, .domestic-art, .practice-art { display: contents; }
+.film-art, .domestic-art { display: contents; }
 .film-art img { display: block; width: 19mm; height: 26mm; object-fit: cover; }
 .work-section .film-meta { margin: 0 0 1mm; font-size: 8pt; color: #536748; }
 .film-copy h4 { margin: 0 0 1mm; font: bold 11.7pt/1.08 Georgia, serif; }
@@ -184,5 +179,4 @@ a { color: #39533e; text-underline-offset: .5mm; }
   border-radius: 1mm;
   break-inside: avoid;
 }
-.practice-art img { width: 28mm; height: 16mm; object-fit: cover; display: block; }
 .practice-work .film-meta { margin: 0; }
