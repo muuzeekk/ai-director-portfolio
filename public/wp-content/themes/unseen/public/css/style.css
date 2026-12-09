@@ -274,6 +274,13 @@ html[lang="zh-CN"] .seo-page__content p {
   .loader .loader__tagline { font-size: clamp(17px, 1.25rem, 29px); }
 }
 .cv-menu-credit { display: inline-block; font: 400 .92rem/1.45 var(--contact-sans); }
+.js-contact-content > .d-flex {
+  padding: 1.6rem 1.8rem;
+  background: rgb(251 246 239 / 91%);
+  color: #292622;
+  border: 1px solid rgb(112 96 76 / 22%);
+  border-radius: 4px;
+}
 .cv-director-identity {
   display: flex;
   flex-direction: column;
@@ -283,8 +290,8 @@ html[lang="zh-CN"] .seo-page__content p {
 }
 .cv-director-identity img {
   display: block;
-  width: 7.4rem;
-  height: 8.8rem;
+  width: 8.2rem;
+  height: 10.25rem;
   object-fit: cover;
   object-position: center 38%;
   border-radius: 3px;
@@ -296,7 +303,7 @@ html[lang="zh-CN"] .cv-director-identity h2 {
 }
 .cv-director-byline p { margin: .35rem 0 0; font-size: .92rem; letter-spacing: .08em; }
 .cv-director-details { width: 27rem; }
-.cv-director-details .js-content-toggle { text-align: left; }
+.cv-director-details .js-content-toggle { text-align: left !important; }
 .cv-director-contact {
   display: grid;
   gap: .2rem;
@@ -418,12 +425,17 @@ html[lang="zh-CN"] .cv-director-identity h2 {
   .cv-jobs li { grid-template-columns: 1fr; gap: 6px; padding: 19px 0; }
 }
 @media (max-width: 767px) {
-  .js-contact-content > .d-flex { align-items: center; padding-inline: 1rem; }
+  .js-contact-content > .d-flex {
+    width: min(100%, 25rem);
+    margin-inline: auto;
+    align-items: center;
+    padding: 1.15rem 1.35rem;
+  }
   .cv-director-identity { width: min(100%, 22rem); flex-direction: row; align-items: center; gap: .95rem; margin: 0 0 1.1rem; }
   .cv-director-identity img { width: 4.3rem; height: 5.35rem; }
   html[lang="zh-CN"] .cv-director-identity h2 { font-size: 2.5rem !important; }
   .cv-director-details { width: min(100%, 22rem); }
-  .cv-director-details > .d-flex { justify-content: flex-start; }
+  .cv-director-details > .d-flex { justify-content: flex-start !important; }
   .cv-director-contact { gap: .1rem; margin-top: .65rem; padding-top: .45rem; }
   .js-contact-content .cv-panel { width: 100%; }
   .js-contact-content .cv-panel-copy { font-size: 1rem; }
