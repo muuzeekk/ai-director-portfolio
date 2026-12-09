@@ -1,0 +1,188 @@
+@page {
+  size: A4;
+  margin: 17mm 16mm 16mm;
+  @top-left {
+    content: "个人简历";
+    font: 8pt "Microsoft YaHei", sans-serif;
+    color: #526548;
+  }
+  @bottom-left {
+    content: "AI 导演";
+    font: 8pt "Microsoft YaHei", sans-serif;
+    color: #526548;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 9pt Georgia, serif;
+    color: #526548;
+  }
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: white;
+  color: #202c29;
+  font: 10pt/1.6 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.reader-nav, .reader-footer { display: none; }
+.resume-hero, .resume-stats, .resume-section {
+  width: 100%;
+  margin: 0;
+}
+.resume-hero {
+  order: 0;
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 10mm;
+  align-items: center;
+  padding: 2mm 0 6mm;
+}
+.hero-medium, .director-note figcaption { color: #536748; margin: 0 0 3mm; font-size: 8.8pt; }
+.hero-medium span, .director-note figcaption span { padding: 0 1mm; }
+.resume-hero h1 { margin: 0 0 3mm; font-size: 31pt; letter-spacing: -.04em; line-height: 1.18; font-weight: 700; }
+.title-stop { color: #83966b; }
+.standfirst { margin: 0; font-size: 10pt; line-height: 1.7; }
+.hero-copy h1 + .standfirst { text-wrap: balance; word-break: auto-phrase; }
+.standfirst + .standfirst { margin-top: 2mm; }
+.standfirst strong { white-space: nowrap; color: #435c43; }
+.primary-link { display: none; }
+.director-note {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 1mm;
+  margin: 0;
+  padding: 5mm;
+  border-radius: 2mm;
+  background: #e6ecdf;
+}
+.director-note figcaption, .director-note blockquote { grid-column: 1 / -1; }
+.director-note blockquote { margin: 0 0 3mm; font: 500 15pt/1.45 "Noto Serif SC", SimSun, serif; }
+.note-strip { display: contents; }
+.note-strip img { width: 100%; height: 11mm; object-fit: cover; }
+.resume-stats {
+  order: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2mm;
+  padding: 3mm 0;
+  border-block: .2mm solid #c6cfbe;
+}
+.resume-stats > div { display: flex; flex-direction: column-reverse; }
+.resume-stats dd { margin: 0; color: #536748; font: 24pt/1.25 Georgia, serif; }
+.resume-stats dd span, .resume-stats sup { font: 11pt/1.2 "Microsoft YaHei", sans-serif; }
+.resume-stats dt { color: #535f54; font-size: 8.2pt; }
+#experience { order: 2; }
+#skills { order: 3; break-before: page; padding-top: 0; }
+.resume-section.work-section { order: 4; padding-top: 3mm; }
+.resume-section {
+  padding: 4mm 0 0;
+  display: block;
+  border: 0;
+}
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { color: #202c29; }
+h2 {
+  border-bottom: .3mm solid #bdc7b5;
+  padding: 0 0 2mm;
+  font-size: 16pt;
+  line-height: 1.3;
+}
+h3 { font-size: 12pt; line-height: 1.5; }
+.job {
+  display: grid;
+  grid-template-columns: 35mm 1fr;
+  gap: 4mm;
+  padding: 4mm 0;
+  border-bottom: .2mm solid #dce2d6;
+  break-inside: avoid;
+}
+.job:last-child { border-bottom: 0; }
+.job-meta { font-size: 9pt; line-height: 1.65; }
+.job-meta span { display: block; color: #536748; }
+.job-copy p { margin: 1mm 0 0; }
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2mm;
+  margin-top: 2mm;
+}
+.skill-item {
+  background: #f0f2eb;
+  border: .2mm solid #d8dece;
+  border-radius: 1.5mm;
+  padding: 2.3mm 3.5mm;
+  break-inside: avoid;
+}
+.skill-item h3 { margin-bottom: .9mm; font-size: 10.4pt; }
+.skill-item p { font-size: 9pt; line-height: 1.6; }
+.skill-item-agent {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 47mm 1fr;
+  align-items: baseline;
+  gap: 3mm;
+}
+.skill-item-agent h3 { margin: 0; text-wrap: balance; }
+.skill-tools-title { margin: 3mm 0 1mm; font-size: 10pt; }
+.skill-tools { display: grid; grid-template-columns: 1.03fr 1.15fr 1fr; gap: 2mm; }
+.skill-tools div { padding-left: 2mm; border-left: .4mm solid #c5cfba; font-size: 8.3pt; }
+.skill-tools dt { color: #54684e; font-weight: 600; }
+.skill-tools dd { margin: 0; }
+a { color: #39533e; text-underline-offset: .5mm; }
+.section-heading { margin: 0 0 2.5mm; }
+.work-section h4 { margin: 0; font-size: 10.5pt; line-height: 1.4; }
+.work-section a[href^="/"] { color: inherit; text-decoration: none; }
+.work-section h4 a { display: contents; }
+.work-intro { font-size: 9pt; }
+.feature-films { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 2mm 0 3mm; }
+.film-card {
+  display: grid;
+  grid-template-columns: 19mm 1fr;
+  align-items: start;
+  gap: 3mm;
+  border-top: .2mm solid #d1d9c9;
+  padding-top: 2.5mm;
+}
+.film-art, .domestic-art, .practice-art { display: contents; }
+.film-art img { display: block; width: 19mm; height: 26mm; object-fit: cover; }
+.work-section .film-meta { margin: 0 0 1mm; font-size: 8pt; color: #536748; }
+.film-copy h4 { margin: 0 0 1mm; font: bold 11.7pt/1.08 Georgia, serif; }
+.film-copy > p:not(.film-meta), .practice-copy > p:not(.film-meta) { font-size: 8.8pt; line-height: 1.55; }
+.watch-links { display: flex; flex-wrap: wrap; gap: .5mm 2.5mm; margin-top: 1.5mm; }
+.watch-links a, .work-link { font-size: 8.2pt; }
+.domestic-work {
+  display: grid;
+  grid-template-columns: 10mm 1fr auto;
+  gap: 3.5mm;
+  align-items: center;
+  padding: 1.2mm 0;
+  border-bottom: .2mm solid #d7decf;
+  break-inside: avoid;
+}
+.domestic-art img { display: block; width: 10mm; height: 13mm; object-fit: cover; }
+.domestic-copy p { font-size: 8.5pt; line-height: 1.4; }
+.domestic-copy .film-meta { margin: 0; }
+.post-credits { display: flex; align-items: baseline; gap: 5mm; margin: 2.5mm 0; }
+.post-credits p { font-size: 9pt; }
+.work-section .work-link[href^="/"] { display: none; }
+.practice-work {
+  display: grid;
+  grid-template-columns: 28mm 1fr;
+  align-items: center;
+  gap: 4mm;
+  padding: 2.5mm 3mm;
+  background: #f0f2eb;
+  border-radius: 1mm;
+  break-inside: avoid;
+}
+.practice-art img { width: 28mm; height: 16mm; object-fit: cover; display: block; }
+.practice-work .film-meta { margin: 0; }

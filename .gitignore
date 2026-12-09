@@ -1,0 +1,4 @@
+.wrangler/
+.vercel/
+.edgeone/
+node_modules/
